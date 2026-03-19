@@ -1,0 +1,84 @@
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.test.index
+Processing...
+Done!
+
+============================================================
+Dataset: Cora
+============================================================
+Nodes: 2708, Tail (deg<=2): 1068, Head (deg>8): 147
+Head avg deg: 16.8 → censored: 2.7
+Test: 527 total, 144 tail, 18 head, 234 censored-head
+  CN_original all: MRR=0.3128, H@10=0.3947 (n=527)
+  CN_original tail: MRR=0.1136, H@10=0.1389 (n=144)
+  CN_original head: MRR=0.7076, H@10=0.9444 (n=18)
+  CN_original censored_head: MRR=0.3236, H@10=0.4658 (n=234)
+  AA_original all: MRR=0.3426, H@10=0.3966 (n=527)
+  AA_original tail: MRR=0.1185, H@10=0.1389 (n=144)
+  AA_original head: MRR=0.7459, H@10=0.9444 (n=18)
+  AA_original censored_head: MRR=0.3777, H@10=0.4701 (n=234)
+  CN_censored all: MRR=0.1767, H@10=0.1765 (n=527)
+  CN_censored tail: MRR=0.1586, H@10=0.1572 (n=458)
+  CN_censored censored_head: MRR=0.1001, H@10=0.0983 (n=234)
+  AA_censored all: MRR=0.1686, H@10=0.1651 (n=527)
+  AA_censored tail: MRR=0.1482, H@10=0.1441 (n=458)
+  AA_censored censored_head: MRR=0.0797, H@10=0.0726 (n=234)
+  GCN_original all: MRR=0.5174, H@10=0.7609 (n=527)
+  GCN_original tail: MRR=0.3052, H@10=0.5347 (n=144)
+  GCN_original head: MRR=0.6743, H@10=0.8889 (n=18)
+  GCN_original censored_head: MRR=0.5319, H@10=0.7692 (n=234)
+  GCN_censored all: MRR=0.4952, H@10=0.7268 (n=527)
+  GCN_censored tail: MRR=0.4669, H@10=0.7009 (n=458)
+  GCN_censored censored_head: MRR=0.4911, H@10=0.7479 (n=234)
+
+--- Cora DIAGNOSTIC ---
+  CN: NatTail_MRR=0.1136, NatHead_MRR=0.7076, CensHead_MRR=0.1001
+    → GAP=0.0135 — CensHead ≈ NatTail → structural cause
+  AA: NatTail_MRR=0.1185, NatHead_MRR=0.7459, CensHead_MRR=0.0797
+    → GAP=0.0388 — CensHead ≈ NatTail → structural cause
+  GCN: NatTail_MRR=0.3052, NatHead_MRR=0.6743, CensHead_MRR=0.4911
+    → GAP=0.1859 — CensHead > NatTail → popularity/semantic component
+
+============================================================
+Dataset: CiteSeer
+============================================================
+Nodes: 3327, Tail (deg<=2): 2174, Head (deg>8): 135
+Head avg deg: 13.9 → censored: 1.7
+Test: 455 total, 229 tail, 35 head, 154 censored-head
+  CN_original all: MRR=0.2628, H@10=0.3121 (n=455)
+  CN_original tail: MRR=0.1107, H@10=0.1092 (n=229)
+  CN_original head: MRR=0.4945, H@10=0.7143 (n=35)
+  CN_original censored_head: MRR=0.3686, H@10=0.4935 (n=154)
+  AA_original all: MRR=0.2853, H@10=0.3121 (n=455)
+  AA_original tail: MRR=0.1129, H@10=0.1092 (n=229)
+  AA_original head: MRR=0.6112, H@10=0.7143 (n=35)
+  AA_original censored_head: MRR=0.4274, H@10=0.4935 (n=154)
+  CN_censored all: MRR=0.1482, H@10=0.1451 (n=455)
+  CN_censored tail: MRR=0.1317, H@10=0.1259 (n=413)
+  CN_censored censored_head: MRR=0.0693, H@10=0.0714 (n=154)
+  AA_censored all: MRR=0.1439, H@10=0.1385 (n=455)
+  AA_censored tail: MRR=0.1282, H@10=0.1211 (n=413)
+  AA_censored censored_head: MRR=0.0629, H@10=0.0584 (n=154)
+  GCN_original all: MRR=0.4778, H@10=0.6769 (n=455)
+  GCN_original tail: MRR=0.2798, H@10=0.4410 (n=229)
+  GCN_original head: MRR=0.7925, H@10=1.0000 (n=35)
+  GCN_original censored_head: MRR=0.5884, H@10=0.8442 (n=154)
+  GCN_censored all: MRR=0.4835, H@10=0.6791 (n=455)
+  GCN_censored tail: MRR=0.4574, H@10=0.6538 (n=413)
+  GCN_censored censored_head: MRR=0.5701, H@10=0.8117 (n=154)
+
+--- CiteSeer DIAGNOSTIC ---
+  CN: NatTail_MRR=0.1107, NatHead_MRR=0.4945, CensHead_MRR=0.0693
+    → GAP=0.0414 — CensHead ≈ NatTail → structural cause
+  AA: NatTail_MRR=0.1129, NatHead_MRR=0.6112, CensHead_MRR=0.0629
+    → GAP=0.0500 — CensHead < NatTail → censoring hurts MORE
+  GCN: NatTail_MRR=0.2798, NatHead_MRR=0.7925, CensHead_MRR=0.5701
+    → GAP=0.2903 — CensHead > NatTail → popularity/semantic component
+
+Results saved to pilot1_results_v3.json

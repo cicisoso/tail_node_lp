@@ -1,0 +1,50 @@
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Generator Comparison: CiteSeer, seed=42
+============================================================
+
+--- QCNG-v1 (original, recon=0.1) ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.1663, Recon: 0.3914, Val MRR: 0.4608
+  Epoch 200, LP: 0.1178, Recon: 0.3749, Val MRR: 0.4738
+  Epoch 300, LP: 0.1048, Recon: 0.3576, Val MRR: 0.4676
+  Best val MRR: 0.4738
+  All=0.5177, Tail=0.4129, CN=0=0.3469
+
+--- QCNGv2-SubgraphTransformer ---
+QCNGv2 training (subgraph_transformer)...
+  Epoch 100, LP: 0.2198, Val MRR: 0.4202
+  Epoch 200, LP: 0.1074, Val MRR: 0.4090
+  Epoch 300, LP: 0.0539, Val MRR: 0.3962
+  Best val MRR: 0.4202
+  All=0.4614, Tail=0.3258, CN=0=0.2507
+
+--- QCNGv2-TwoHopMining ---
+QCNGv2 training (two_hop_mining)...
+  Epoch 100, LP: 0.2619, Val MRR: 0.4699
+  Epoch 200, LP: 0.1850, Val MRR: 0.4832
+  Epoch 300, LP: 0.1926, Val MRR: 0.4877
+  Best val MRR: 0.4877
+  All=0.5135, Tail=0.4006, CN=0=0.3324
+
+--- QCNGv2-Contrastive ---
+QCNGv2 training (contrastive)...
+  Epoch 100, LP: 0.0440, Val MRR: 0.9675
+  Epoch 200, LP: 0.0301, Val MRR: 0.9783
+  Epoch 300, LP: 0.0139, Val MRR: 0.9808
+  Best val MRR: 0.9808
+  All=0.9801, Tail=0.9908, CN=0=1.0000
+
+================================================================================
+GENERATOR COMPARISON: CiteSeer (seed=42)
+================================================================================
+Generator              All MRR    Tail MRR   Head MRR   CN=0 MRR   CN>2 MRR  
+------------------------------------------------------------------------
+QCNG_v1                0.5177     0.4129     0.6796     0.3469     0.9035    
+SubgraphTransformer    0.4614     0.3258     0.6598     0.2507     0.8860    
+TwoHopMining           0.5135     0.4006     0.6909     0.3324     0.8421    
+Contrastive            0.9801     0.9908     0.9276     1.0000     0.9649    
+
+Saved to results_gen/CiteSeer_seed42.json

@@ -1,0 +1,53 @@
+{
+  "args": {
+    "dataset": "Cora",
+    "seed": 42,
+    "epochs_encoder": 200,
+    "epochs_generator": 100,
+    "hidden": 128,
+    "k_pseudo_cn": 3,
+    "lr": 0.01,
+    "tail_threshold": 3,
+    "device": "cuda:0",
+    "output": "pilot2_results.json"
+  },
+  "baseline": {
+    "all": {
+      "count": 1054,
+      "n_pos": 527,
+      "auc": 0.7891
+    },
+    "tail": {
+      "count": 717,
+      "n_pos": 279,
+      "auc": 0.7116
+    },
+    "head": {
+      "count": 16,
+      "n_pos": 15,
+      "auc": 0.7333
+    }
+  },
+  "qcng": {
+    "all": {
+      "count": 1054,
+      "n_pos": 527,
+      "auc": 0.7894
+    },
+    "tail": {
+      "count": 717,
+      "n_pos": 279,
+      "auc": 0.7121
+    },
+    "head": {
+      "count": 16,
+      "n_pos": 15,
+      "auc": 0.7333
+    }
+  },
+  "degree_stats": {
+    "min": 1,
+    "max": 168,
+    "mean": 3.8980797636632203
+  }
+}

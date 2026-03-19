@@ -1,0 +1,52 @@
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.test.index
+Processing...
+Done!
+=== Pilot 2: Query-Conditioned Common-Neighbor Generator ===
+Dataset: Cora, k_pseudo_cn: 3
+Nodes: 2708, Edges: 5278
+Degree: min=1, max=168, mean=3.9
+Tail nodes (deg<=3): 1621
+
+--- Baseline: GCN + Real CN Aggregation ---
+  Epoch 50, Loss: 0.4637, Val AUC: 0.7456
+  Epoch 100, Loss: 0.1745, Val AUC: 0.7823
+  Epoch 150, Loss: 0.1158, Val AUC: 0.7832
+  Epoch 200, Loss: 0.0771, Val AUC: 0.7846
+
+Baseline (real CNs):
+  all: AUC=0.7891, count=1054
+  tail: AUC=0.7116, count=717
+  head: AUC=0.7333, count=16
+
+--- QCNG: Query-Conditioned CN Generator ---
+  Training CN generator on 2279 pairs with CNs
+  Gen Epoch 25, Loss: 3.7677
+  Gen Epoch 50, Loss: 3.7149
+  Gen Epoch 75, Loss: 3.9163
+  Gen Epoch 100, Loss: 3.6180
+
+QCNG (generated pseudo-CNs):
+  all: AUC=0.7894, count=1054
+  tail: AUC=0.7121, count=717
+  head: AUC=0.7333, count=16
+
+============================================================
+COMPARISON: Baseline (Real CN) vs QCNG (Generated CN)
+============================================================
+  all   : Baseline=0.7891, QCNG=0.7894, Diff=+0.0003
+  tail  : Baseline=0.7116, QCNG=0.7121, Diff=+0.0005
+  head  : Baseline=0.7333, QCNG=0.7333, Diff=+0.0000
+
+KEY QUESTION: Does QCNG help tail nodes more than head nodes?
+  Tail improvement: +0.0005
+  Head improvement: +0.0000
+  → NEUTRAL: QCNG helps equally across groups (capacity effect)
+
+Results saved to pilot2_results.json

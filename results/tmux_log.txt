@@ -1,0 +1,810 @@
+
+========================================
+Running: Cora seed=42  Sun Mar 15 07:22:15 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: Cora, Seed: 42
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 2708, Train edges: 4224
+Test edges: 527, Val edges: 527
+Tail threshold: 2, Head threshold: 4
+  all: 527 test edges
+  tail: 357 test edges
+  mid: 127 test edges
+  head: 43 test edges
+
+--- CN Baseline ---
+  Time: 3.9s
+  all: MRR=0.3072, Hits@10=0.3966
+  tail: MRR=0.2388, Hits@10=0.2913
+  mid: MRR=0.4151, Hits@10=0.5669
+  head: MRR=0.5566, Hits@10=0.7674
+
+--- AA Baseline ---
+  Time: 3.9s
+  all: MRR=0.3368, Hits@10=0.3966
+  tail: MRR=0.2606, Hits@10=0.2913
+  mid: MRR=0.4534, Hits@10=0.5669
+  head: MRR=0.6244, Hits@10=0.7674
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.5341, Val MRR: 0.4648
+  GNN Epoch 100, Loss: 0.3734, Val MRR: 0.5207
+  GNN Epoch 150, Loss: 0.3213, Val MRR: 0.5241
+  GNN Epoch 200, Loss: 0.2695, Val MRR: 0.5071
+  Time: 2.8s
+  all: MRR=0.522, Hits@10=0.7666
+  tail: MRR=0.4731, Hits@10=0.7087
+  mid: MRR=0.6397, Hits@10=0.874
+  head: MRR=0.5798, Hits@10=0.9302
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.7654
+  NCN Epoch 100, Loss: 0.3714
+  NCN Epoch 150, Loss: 0.2561
+  NCN Epoch 200, Loss: 0.2142
+  Time: 37.8s
+  all: MRR=0.4254, Hits@10=0.6812
+  tail: MRR=0.3641, Hits@10=0.591
+  mid: MRR=0.5453, Hits@10=0.8346
+  head: MRR=0.5796, Hits@10=0.9767
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 50, LP: 0.5178, Recon: 18.1099, Val MRR: 0.4751
+  Epoch 100, LP: 0.3097, Recon: 17.0990, Val MRR: 0.5363
+  Epoch 150, LP: 0.2431, Recon: 16.8956, Val MRR: 0.5535
+  Epoch 200, LP: 0.2397, Recon: 16.6282, Val MRR: 0.5464
+  Epoch 250, LP: 0.2087, Recon: 16.5721, Val MRR: 0.5455
+  Epoch 300, LP: 0.2201, Recon: 16.6536, Val MRR: 0.5469
+  Best val MRR: 0.5535
+  Time: 590.0s
+  all: MRR=0.5405, Hits@10=0.7438
+  tail: MRR=0.4734, Hits@10=0.6583
+  mid: MRR=0.6696, Hits@10=0.9213
+  head: MRR=0.7169, Hits@10=0.9302
+
+================================================================================
+SUMMARY: Cora (seed=42)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.3072     0.2388     0.4151     0.5566     0.2913    
+AA           0.3368     0.2606     0.4534     0.6244     0.2913    
+GNN          0.5220     0.4731     0.6397     0.5798     0.7087    
+NCN          0.4254     0.3641     0.5453     0.5796     0.5910    
+QCNG         0.5405     0.4734     0.6696     0.7169     0.6583    
+
+QCNG tail improvement over NCN: +30.0%
+QCNG tail improvement over GNN: +0.1%
+
+Results saved to results/Cora_seed42.json
+
+========================================
+Running: Cora seed=123  Sun Mar 15 07:32:58 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: Cora, Seed: 123
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 2708, Train edges: 4224
+Test edges: 527, Val edges: 527
+Tail threshold: 2, Head threshold: 4
+  all: 527 test edges
+  tail: 350 test edges
+  mid: 138 test edges
+  head: 39 test edges
+
+--- CN Baseline ---
+  Time: 3.9s
+  all: MRR=0.3534, Hits@10=0.4307
+  tail: MRR=0.274, Hits@10=0.34
+  mid: MRR=0.4758, Hits@10=0.5797
+  head: MRR=0.6331, Hits@10=0.7179
+
+--- AA Baseline ---
+  Time: 3.9s
+  all: MRR=0.371, Hits@10=0.4307
+  tail: MRR=0.287, Hits@10=0.34
+  mid: MRR=0.5063, Hits@10=0.5797
+  head: MRR=0.646, Hits@10=0.7179
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.5341, Val MRR: 0.4311
+  GNN Epoch 100, Loss: 0.3879, Val MRR: 0.4844
+  GNN Epoch 150, Loss: 0.3694, Val MRR: 0.4850
+  GNN Epoch 200, Loss: 0.2914, Val MRR: 0.4960
+  Time: 2.8s
+  all: MRR=0.5338, Hits@10=0.7324
+  tail: MRR=0.4601, Hits@10=0.6543
+  mid: MRR=0.6971, Hits@10=0.8913
+  head: MRR=0.6175, Hits@10=0.8718
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.7326
+  NCN Epoch 100, Loss: 0.3844
+  NCN Epoch 150, Loss: 0.2748
+  NCN Epoch 200, Loss: 0.2170
+  Time: 38.7s
+  all: MRR=0.4528, Hits@10=0.6793
+  tail: MRR=0.391, Hits@10=0.5771
+  mid: MRR=0.5677, Hits@10=0.8913
+  head: MRR=0.6007, Hits@10=0.8462
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 1705/4224
+Joint end-to-end training...
+  Epoch 50, LP: 0.4775, Recon: 17.8083, Val MRR: 0.4599
+  Epoch 100, LP: 0.2997, Recon: 17.0879, Val MRR: 0.4957
+  Epoch 150, LP: 0.2495, Recon: 16.9756, Val MRR: 0.5042
+  Epoch 200, LP: 0.2350, Recon: 16.3066, Val MRR: 0.5047
+  Epoch 250, LP: 0.1953, Recon: 16.7631, Val MRR: 0.4999
+  Epoch 300, LP: 0.2164, Recon: 16.2609, Val MRR: 0.5019
+  Best val MRR: 0.5047
+  Time: 584.5s
+  all: MRR=0.5129, Hits@10=0.7268
+  tail: MRR=0.4379, Hits@10=0.6486
+  mid: MRR=0.6486, Hits@10=0.8841
+  head: MRR=0.706, Hits@10=0.8718
+
+================================================================================
+SUMMARY: Cora (seed=123)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.3534     0.2740     0.4758     0.6331     0.3400    
+AA           0.3710     0.2870     0.5063     0.6460     0.3400    
+GNN          0.5338     0.4601     0.6971     0.6175     0.6543    
+NCN          0.4528     0.3910     0.5677     0.6007     0.5771    
+QCNG         0.5129     0.4379     0.6486     0.7060     0.6486    
+
+QCNG tail improvement over NCN: +12.0%
+QCNG tail improvement over GNN: -4.8%
+
+Results saved to results/Cora_seed123.json
+
+========================================
+Running: Cora seed=456  Sun Mar 15 07:43:36 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: Cora, Seed: 456
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 2708, Train edges: 4224
+Test edges: 527, Val edges: 527
+Tail threshold: 2, Head threshold: 4
+  all: 527 test edges
+  tail: 346 test edges
+  mid: 134 test edges
+  head: 47 test edges
+
+--- CN Baseline ---
+  Time: 3.9s
+  all: MRR=0.316, Hits@10=0.3966
+  tail: MRR=0.2447, Hits@10=0.3035
+  mid: MRR=0.4189, Hits@10=0.5224
+  head: MRR=0.5467, Hits@10=0.7234
+
+--- AA Baseline ---
+  Time: 4.0s
+  all: MRR=0.346, Hits@10=0.4004
+  tail: MRR=0.2577, Hits@10=0.3064
+  mid: MRR=0.4695, Hits@10=0.5224
+  head: MRR=0.6439, Hits@10=0.7447
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.6249, Val MRR: 0.4332
+  GNN Epoch 100, Loss: 0.4470, Val MRR: 0.4783
+  GNN Epoch 150, Loss: 0.3464, Val MRR: 0.4743
+  GNN Epoch 200, Loss: 0.2944, Val MRR: 0.4474
+  Time: 2.9s
+  all: MRR=0.4924, Hits@10=0.7362
+  tail: MRR=0.4198, Hits@10=0.6532
+  mid: MRR=0.6203, Hits@10=0.8806
+  head: MRR=0.6622, Hits@10=0.9362
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.7402
+  NCN Epoch 100, Loss: 0.4158
+  NCN Epoch 150, Loss: 0.2938
+  NCN Epoch 200, Loss: 0.2493
+  Time: 39.0s
+  all: MRR=0.4324, Hits@10=0.6622
+  tail: MRR=0.3605, Hits@10=0.5694
+  mid: MRR=0.5459, Hits@10=0.806
+  head: MRR=0.6386, Hits@10=0.9362
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 1754/4224
+Joint end-to-end training...
+  Epoch 50, LP: 0.4956, Recon: 17.3233, Val MRR: 0.4890
+  Epoch 100, LP: 0.2951, Recon: 17.3509, Val MRR: 0.4959
+  Epoch 150, LP: 0.2539, Recon: 16.6994, Val MRR: 0.5259
+  Epoch 200, LP: 0.2382, Recon: 16.5673, Val MRR: 0.5320
+  Epoch 250, LP: 0.2081, Recon: 16.4879, Val MRR: 0.5212
+  Epoch 300, LP: 0.2003, Recon: 16.8455, Val MRR: 0.5257
+  Best val MRR: 0.5320
+  Time: 589.6s
+  all: MRR=0.5251, Hits@10=0.7438
+  tail: MRR=0.4438, Hits@10=0.6734
+  mid: MRR=0.6534, Hits@10=0.8657
+  head: MRR=0.758, Hits@10=0.9149
+
+================================================================================
+SUMMARY: Cora (seed=456)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.3160     0.2447     0.4189     0.5467     0.3035    
+AA           0.3460     0.2577     0.4695     0.6439     0.3064    
+GNN          0.4924     0.4198     0.6203     0.6622     0.6532    
+NCN          0.4324     0.3605     0.5459     0.6386     0.5694    
+QCNG         0.5251     0.4438     0.6534     0.7580     0.6734    
+
+QCNG tail improvement over NCN: +23.1%
+QCNG tail improvement over GNN: +5.7%
+
+Results saved to results/Cora_seed456.json
+
+========================================
+Running: CiteSeer seed=42  Sun Mar 15 07:54:19 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: CiteSeer, Seed: 42
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 3327, Train edges: 3642
+Test edges: 455, Val edges: 455
+Tail threshold: 2, Head threshold: 4
+  all: 455 test edges
+  tail: 318 test edges
+  mid: 73 test edges
+  head: 64 test edges
+
+--- CN Baseline ---
+  Time: 3.4s
+  all: MRR=0.2658, Hits@10=0.3121
+  tail: MRR=0.1649, Hits@10=0.173
+  mid: MRR=0.5667, Hits@10=0.6301
+  head: MRR=0.4243, Hits@10=0.6406
+
+--- AA Baseline ---
+  Time: 3.4s
+  all: MRR=0.287, Hits@10=0.3121
+  tail: MRR=0.1764, Hits@10=0.173
+  mid: MRR=0.5891, Hits@10=0.6301
+  head: MRR=0.4916, Hits@10=0.6406
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.4755, Val MRR: 0.4636
+  GNN Epoch 100, Loss: 0.3431, Val MRR: 0.5090
+  GNN Epoch 150, Loss: 0.2635, Val MRR: 0.5091
+  GNN Epoch 200, Loss: 0.2170, Val MRR: 0.4993
+  Time: 3.8s
+  all: MRR=0.5359, Hits@10=0.7055
+  tail: MRR=0.4451, Hits@10=0.5943
+  mid: MRR=0.8351, Hits@10=0.9863
+  head: MRR=0.6458, Hits@10=0.9375
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.5142
+  NCN Epoch 100, Loss: 0.2508
+  NCN Epoch 150, Loss: 0.2101
+  NCN Epoch 200, Loss: 0.1834
+  Time: 31.7s
+  all: MRR=0.3879, Hits@10=0.5758
+  tail: MRR=0.27, Hits@10=0.4214
+  mid: MRR=0.6964, Hits@10=0.9452
+  head: MRR=0.6217, Hits@10=0.9219
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 50, LP: 0.4177, Recon: 21.3644, Val MRR: 0.3802
+  Epoch 100, LP: 0.2279, Recon: 21.3401, Val MRR: 0.4235
+  Epoch 150, LP: 0.1989, Recon: 21.4007, Val MRR: 0.4330
+  Epoch 200, LP: 0.1827, Recon: 21.2238, Val MRR: 0.4306
+  Epoch 250, LP: 0.1993, Recon: 20.7787, Val MRR: 0.4406
+  Epoch 300, LP: 0.1774, Recon: 21.2068, Val MRR: 0.4397
+  Best val MRR: 0.4406
+  Time: 607.7s
+  all: MRR=0.4753, Hits@10=0.6308
+  tail: MRR=0.3501, Hits@10=0.4811
+  mid: MRR=0.8424, Hits@10=0.9726
+  head: MRR=0.6784, Hits@10=0.9844
+
+================================================================================
+SUMMARY: CiteSeer (seed=42)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.2658     0.1649     0.5667     0.4243     0.1730    
+AA           0.2870     0.1764     0.5891     0.4916     0.1730    
+GNN          0.5359     0.4451     0.8351     0.6458     0.5943    
+NCN          0.3879     0.2700     0.6964     0.6217     0.4214    
+QCNG         0.4753     0.3501     0.8424     0.6784     0.4811    
+
+QCNG tail improvement over NCN: +29.7%
+QCNG tail improvement over GNN: -21.3%
+
+Results saved to results/CiteSeer_seed42.json
+
+========================================
+Running: CiteSeer seed=123  Sun Mar 15 08:05:13 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: CiteSeer, Seed: 123
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 3327, Train edges: 3642
+Test edges: 455, Val edges: 455
+Tail threshold: 2, Head threshold: 4
+  all: 455 test edges
+  tail: 320 test edges
+  mid: 81 test edges
+  head: 54 test edges
+
+--- CN Baseline ---
+  Time: 3.4s
+  all: MRR=0.2674, Hits@10=0.3165
+  tail: MRR=0.1379, Hits@10=0.15
+  mid: MRR=0.5702, Hits@10=0.7037
+  head: MRR=0.5802, Hits@10=0.7222
+
+--- AA Baseline ---
+  Time: 3.5s
+  all: MRR=0.2869, Hits@10=0.3165
+  tail: MRR=0.1475, Hits@10=0.15
+  mid: MRR=0.6206, Hits@10=0.7037
+  head: MRR=0.6123, Hits@10=0.7222
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.4968, Val MRR: 0.4677
+  GNN Epoch 100, Loss: 0.3097, Val MRR: 0.5040
+  GNN Epoch 150, Loss: 0.2438, Val MRR: 0.5112
+  GNN Epoch 200, Loss: 0.1962, Val MRR: 0.4988
+  Time: 7.9s
+  all: MRR=0.445, Hits@10=0.6396
+  tail: MRR=0.3216, Hits@10=0.4969
+  mid: MRR=0.7658, Hits@10=0.9753
+  head: MRR=0.6953, Hits@10=0.9815
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.4766
+  NCN Epoch 100, Loss: 0.2494
+  NCN Epoch 150, Loss: 0.1770
+  NCN Epoch 200, Loss: 0.1807
+  Time: 66.6s
+  all: MRR=0.4199, Hits@10=0.578
+  tail: MRR=0.2898, Hits@10=0.4156
+  mid: MRR=0.7431, Hits@10=0.963
+  head: MRR=0.7056, Hits@10=0.963
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 1138/3642
+Joint end-to-end training...
+  Epoch 50, LP: 0.3913, Recon: 20.5720, Val MRR: 0.4426
+  Epoch 100, LP: 0.2589, Recon: 19.9908, Val MRR: 0.4445
+  Epoch 150, LP: 0.2045, Recon: 19.9919, Val MRR: 0.4507
+  Epoch 200, LP: 0.1766, Recon: 19.7873, Val MRR: 0.4540
+  Epoch 250, LP: 0.1518, Recon: 20.3440, Val MRR: 0.4568
+  Epoch 300, LP: 0.1453, Recon: 20.2114, Val MRR: 0.4555
+  Best val MRR: 0.4568
+  Time: 687.7s
+  all: MRR=0.4679, Hits@10=0.6044
+  tail: MRR=0.3231, Hits@10=0.4469
+  mid: MRR=0.8118, Hits@10=0.9753
+  head: MRR=0.8105, Hits@10=0.9815
+
+================================================================================
+SUMMARY: CiteSeer (seed=123)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.2674     0.1379     0.5702     0.5802     0.1500    
+AA           0.2869     0.1475     0.6206     0.6123     0.1500    
+GNN          0.4450     0.3216     0.7658     0.6953     0.4969    
+NCN          0.4199     0.2898     0.7431     0.7056     0.4156    
+QCNG         0.4679     0.3231     0.8118     0.8105     0.4469    
+
+QCNG tail improvement over NCN: +11.5%
+QCNG tail improvement over GNN: +0.5%
+
+Results saved to results/CiteSeer_seed123.json
+
+========================================
+Running: CiteSeer seed=456  Sun Mar 15 08:18:06 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: CiteSeer, Seed: 456
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 3327, Train edges: 3642
+Test edges: 455, Val edges: 455
+Tail threshold: 2, Head threshold: 4
+  all: 455 test edges
+  tail: 309 test edges
+  mid: 79 test edges
+  head: 67 test edges
+
+--- CN Baseline ---
+  Time: 3.4s
+  all: MRR=0.2871, Hits@10=0.3341
+  tail: MRR=0.1879, Hits@10=0.1942
+  mid: MRR=0.5422, Hits@10=0.6203
+  head: MRR=0.4437, Hits@10=0.6418
+
+--- AA Baseline ---
+  Time: 3.6s
+  all: MRR=0.3047, Hits@10=0.3341
+  tail: MRR=0.1903, Hits@10=0.1942
+  mid: MRR=0.5633, Hits@10=0.6203
+  head: MRR=0.5277, Hits@10=0.6418
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.4492, Val MRR: 0.6125
+  GNN Epoch 100, Loss: 0.2991, Val MRR: 0.6416
+  GNN Epoch 150, Loss: 0.2490, Val MRR: 0.6299
+  GNN Epoch 200, Loss: 0.2306, Val MRR: 0.6168
+  Time: 9.6s
+  all: MRR=0.5593, Hits@10=0.6989
+  tail: MRR=0.4645, Hits@10=0.5858
+  mid: MRR=0.75, Hits@10=0.9114
+  head: MRR=0.7718, Hits@10=0.9701
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.4748
+  NCN Epoch 100, Loss: 0.2911
+  NCN Epoch 150, Loss: 0.2338
+  NCN Epoch 200, Loss: 0.1778
+  Time: 63.3s
+  all: MRR=0.3985, Hits@10=0.5868
+  tail: MRR=0.2878, Hits@10=0.4078
+  mid: MRR=0.6259, Hits@10=0.9367
+  head: MRR=0.6415, Hits@10=1.0
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 1105/3642
+Joint end-to-end training...
+  Epoch 50, LP: 0.3962, Recon: 22.1759, Val MRR: 0.4981
+  Epoch 100, LP: 0.2375, Recon: 21.7590, Val MRR: 0.5423
+  Epoch 150, LP: 0.2037, Recon: 21.7235, Val MRR: 0.5467
+  Epoch 200, LP: 0.1611, Recon: 22.5176, Val MRR: 0.5452
+  Epoch 250, LP: 0.1763, Recon: 21.7258, Val MRR: 0.5461
+  Epoch 300, LP: 0.1679, Recon: 21.4735, Val MRR: 0.5471
+  Best val MRR: 0.5471
+  Time: 662.6s
+  all: MRR=0.4974, Hits@10=0.6374
+  tail: MRR=0.3667, Hits@10=0.4854
+  mid: MRR=0.745, Hits@10=0.9367
+  head: MRR=0.8084, Hits@10=0.9851
+
+================================================================================
+SUMMARY: CiteSeer (seed=456)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.2871     0.1879     0.5422     0.4437     0.1942    
+AA           0.3047     0.1903     0.5633     0.5277     0.1942    
+GNN          0.5593     0.4645     0.7500     0.7718     0.5858    
+NCN          0.3985     0.2878     0.6259     0.6415     0.4078    
+QCNG         0.4974     0.3667     0.7450     0.8084     0.4854    
+
+QCNG tail improvement over NCN: +27.4%
+QCNG tail improvement over GNN: -21.1%
+
+Results saved to results/CiteSeer_seed456.json
+
+========================================
+Running: PubMed seed=42  Sun Mar 15 08:30:33 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.test.index
+Processing...
+Done!
+============================================================
+Dataset: PubMed, Seed: 42
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 19717, Train edges: 35460
+Test edges: 4432, Val edges: 4432
+Tail threshold: 2, Head threshold: 4
+  all: 4432 test edges
+  tail: 2269 test edges
+  mid: 579 test edges
+  head: 1584 test edges
+
+--- CN Baseline ---
+  Time: 35.4s
+  all: MRR=0.2366, Hits@10=0.2728
+  tail: MRR=0.0754, Hits@10=0.0745
+  mid: MRR=0.2364, Hits@10=0.266
+  head: MRR=0.4677, Hits@10=0.5593
+
+--- AA Baseline ---
+  Time: 35.2s
+  all: MRR=0.2513, Hits@10=0.2728
+  tail: MRR=0.078, Hits@10=0.0745
+  mid: MRR=0.2489, Hits@10=0.266
+  head: MRR=0.5004, Hits@10=0.5593
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.5702, Val MRR: 0.4809
+  GNN Epoch 100, Loss: 0.4551, Val MRR: 0.5300
+  GNN Epoch 150, Loss: 0.3743, Val MRR: 0.5470
+  GNN Epoch 200, Loss: 0.3268, Val MRR: 0.5630
+  Time: 14.2s
+  all: MRR=0.5688, Hits@10=0.7956
+  tail: MRR=0.4296, Hits@10=0.6386
+  mid: MRR=0.6797, Hits@10=0.9516
+  head: MRR=0.7278, Hits@10=0.9634
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.5837
+  NCN Epoch 100, Loss: 0.3638
+  NCN Epoch 150, Loss: 0.3247
+  NCN Epoch 200, Loss: 0.3116
+  Time: 30.8s
+  all: MRR=0.4957, Hits@10=0.7523
+  tail: MRR=0.3302, Hits@10=0.5796
+  mid: MRR=0.6239, Hits@10=0.9119
+  head: MRR=0.6858, Hits@10=0.9413
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 9740/35460
+Joint end-to-end training...
+  Epoch 50, LP: 0.5377, Recon: 15.9050, Val MRR: 0.4205
+  Epoch 100, LP: 0.3571, Recon: 15.7385, Val MRR: 0.4889
+  Epoch 150, LP: 0.3028, Recon: 15.2488, Val MRR: 0.4851
+  Epoch 200, LP: 0.3231, Recon: 15.3137, Val MRR: 0.5125
+  Epoch 250, LP: 0.2863, Recon: 15.2530, Val MRR: 0.5202
+  Epoch 300, LP: 0.2849, Recon: 15.1470, Val MRR: 0.5220
+  Best val MRR: 0.5220
+  Time: 633.2s
+  all: MRR=0.5231, Hits@10=0.7694
+  tail: MRR=0.3524, Hits@10=0.5892
+  mid: MRR=0.6282, Hits@10=0.9326
+  head: MRR=0.7292, Hits@10=0.9678
+
+================================================================================
+SUMMARY: PubMed (seed=42)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.2366     0.0754     0.2364     0.4677     0.0745    
+AA           0.2513     0.0780     0.2489     0.5004     0.0745    
+GNN          0.5688     0.4296     0.6797     0.7278     0.6386    
+NCN          0.4957     0.3302     0.6239     0.6858     0.5796    
+QCNG         0.5231     0.3524     0.6282     0.7292     0.5892    
+
+QCNG tail improvement over NCN: +6.7%
+QCNG tail improvement over GNN: -18.0%
+
+Results saved to results/PubMed_seed42.json
+
+========================================
+Running: PubMed seed=123  Sun Mar 15 08:43:33 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: PubMed, Seed: 123
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 19717, Train edges: 35460
+Test edges: 4432, Val edges: 4432
+Tail threshold: 2, Head threshold: 4
+  all: 4432 test edges
+  tail: 2198 test edges
+  mid: 585 test edges
+  head: 1649 test edges
+
+--- CN Baseline ---
+  Time: 34.7s
+  all: MRR=0.2393, Hits@10=0.275
+  tail: MRR=0.079, Hits@10=0.081
+  mid: MRR=0.2538, Hits@10=0.2803
+  head: MRR=0.4479, Hits@10=0.5318
+
+--- AA Baseline ---
+  Time: 35.0s
+  all: MRR=0.2528, Hits@10=0.2753
+  tail: MRR=0.0831, Hits@10=0.081
+  mid: MRR=0.2661, Hits@10=0.2803
+  head: MRR=0.4743, Hits@10=0.5324
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.6138, Val MRR: 0.4832
+  GNN Epoch 100, Loss: 0.4875, Val MRR: 0.5440
+  GNN Epoch 150, Loss: 0.4033, Val MRR: 0.5825
+  GNN Epoch 200, Loss: 0.3664, Val MRR: 0.5914
+  Time: 14.3s
+  all: MRR=0.573, Hits@10=0.8123
+  tail: MRR=0.4382, Hits@10=0.6706
+  mid: MRR=0.7046, Hits@10=0.9402
+  head: MRR=0.7061, Hits@10=0.9557
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.6214
+  NCN Epoch 100, Loss: 0.4350
+  NCN Epoch 150, Loss: 0.3400
+  NCN Epoch 200, Loss: 0.3214
+  Time: 31.1s
+  all: MRR=0.5017, Hits@10=0.7649
+  tail: MRR=0.3319, Hits@10=0.596
+  mid: MRR=0.6186, Hits@10=0.9077
+  head: MRR=0.6865, Hits@10=0.9394
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 9598/35460
+Joint end-to-end training...
+  Epoch 50, LP: 0.5705, Recon: 16.0346, Val MRR: 0.3659
+  Epoch 100, LP: 0.3602, Recon: 15.5718, Val MRR: 0.4991
+  Epoch 150, LP: 0.3271, Recon: 15.5461, Val MRR: 0.5218
+  Epoch 200, LP: 0.3049, Recon: 15.4256, Val MRR: 0.5324
+  Epoch 250, LP: 0.2815, Recon: 15.2283, Val MRR: 0.5451
+  Epoch 300, LP: 0.2826, Recon: 14.9792, Val MRR: 0.5413
+  Best val MRR: 0.5451
+  Time: 637.3s
+  all: MRR=0.5403, Hits@10=0.7843
+  tail: MRR=0.3691, Hits@10=0.6101
+  mid: MRR=0.6514, Hits@10=0.9419
+  head: MRR=0.7292, Hits@10=0.9606
+
+================================================================================
+SUMMARY: PubMed (seed=123)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.2393     0.0790     0.2538     0.4479     0.0810    
+AA           0.2528     0.0831     0.2661     0.4743     0.0810    
+GNN          0.5730     0.4382     0.7046     0.7061     0.6706    
+NCN          0.5017     0.3319     0.6186     0.6865     0.5960    
+QCNG         0.5403     0.3691     0.6514     0.7292     0.6101    
+
+QCNG tail improvement over NCN: +11.2%
+QCNG tail improvement over GNN: -15.8%
+
+Results saved to results/PubMed_seed123.json
+
+========================================
+Running: PubMed seed=456  Sun Mar 15 08:56:11 PM CST 2026
+========================================
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Dataset: PubMed, Seed: 456
+Hidden: 128, K pseudo-CN: 3
+============================================================
+Nodes: 19717, Train edges: 35460
+Test edges: 4432, Val edges: 4432
+Tail threshold: 2, Head threshold: 4
+  all: 4432 test edges
+  tail: 2215 test edges
+  mid: 566 test edges
+  head: 1651 test edges
+
+--- CN Baseline ---
+  Time: 34.0s
+  all: MRR=0.2397, Hits@10=0.2741
+  tail: MRR=0.0798, Hits@10=0.0799
+  mid: MRR=0.2348, Hits@10=0.2721
+  head: MRR=0.4558, Hits@10=0.5354
+
+--- AA Baseline ---
+  Time: 34.3s
+  all: MRR=0.2529, Hits@10=0.2741
+  tail: MRR=0.0828, Hits@10=0.0799
+  mid: MRR=0.2473, Hits@10=0.2721
+  head: MRR=0.483, Hits@10=0.5354
+
+--- GNN (SAGE+Hadamard) Baseline ---
+  GNN Epoch 50, Loss: 0.6459, Val MRR: 0.4571
+  GNN Epoch 100, Loss: 0.4662, Val MRR: 0.5207
+  GNN Epoch 150, Loss: 0.3888, Val MRR: 0.5536
+  GNN Epoch 200, Loss: 0.3559, Val MRR: 0.5911
+  Time: 14.2s
+  all: MRR=0.5793, Hits@10=0.8215
+  tail: MRR=0.4534, Hits@10=0.6808
+  mid: MRR=0.6534, Hits@10=0.9488
+  head: MRR=0.7229, Hits@10=0.9667
+
+--- NCN Baseline (Real CN) ---
+  NCN Epoch 50, Loss: 0.6005
+  NCN Epoch 100, Loss: 0.4147
+  NCN Epoch 150, Loss: 0.3279
+  NCN Epoch 200, Loss: 0.3348
+  Time: 30.9s
+  all: MRR=0.4924, Hits@10=0.7732
+  tail: MRR=0.3449, Hits@10=0.6135
+  mid: MRR=0.569, Hits@10=0.9028
+  head: MRR=0.6639, Hits@10=0.9431
+
+--- QCNG (Ours) ---
+  Training pairs with CNs: 9793/35460
+Joint end-to-end training...
+  Epoch 50, LP: 0.5165, Recon: 14.9579, Val MRR: 0.3734
+  Epoch 100, LP: 0.3734, Recon: 14.9756, Val MRR: 0.5143
+  Epoch 150, LP: 0.2908, Recon: 14.9211, Val MRR: 0.5426
+  Epoch 200, LP: 0.2832, Recon: 15.2928, Val MRR: 0.5679
+  Epoch 250, LP: 0.2799, Recon: 14.1902, Val MRR: 0.5603
+  Epoch 300, LP: 0.2733, Recon: 15.0036, Val MRR: 0.5573
+  Best val MRR: 0.5679
+  Time: 625.1s
+  all: MRR=0.5337, Hits@10=0.7926
+  tail: MRR=0.3781, Hits@10=0.6298
+  mid: MRR=0.6167, Hits@10=0.9223
+  head: MRR=0.7139, Hits@10=0.9667
+
+================================================================================
+SUMMARY: PubMed (seed=456)
+================================================================================
+Method       All MRR    Tail MRR   Mid MRR    Head MRR   Tail H@10 
+--------------------------------------------------------------
+CN           0.2397     0.0798     0.2348     0.4558     0.0799    
+AA           0.2529     0.0828     0.2473     0.4830     0.0799    
+GNN          0.5793     0.4534     0.6534     0.7229     0.6808    
+NCN          0.4924     0.3449     0.5690     0.6639     0.6135    
+QCNG         0.5337     0.3781     0.6167     0.7139     0.6298    
+
+QCNG tail improvement over NCN: +9.6%
+QCNG tail improvement over GNN: -16.6%
+
+Results saved to results/PubMed_seed456.json
+
+========================================
+All experiments complete! Sun Mar 15 09:08:36 PM CST 2026
+========================================
+
+==========================================================================================
+AGGREGATED RESULTS (mean ± std across seeds)
+==========================================================================================
+
+CiteSeer:
+Method     All MRR          Tail MRR         Head MRR         Tail H@10       
+--------------------------------------------------------------------------
+CN         0.2734±0.0097    0.1636±0.0204    0.4827±0.0694    0.1724±0.0180   
+AA         0.2929±0.0084    0.1714±0.0178    0.5439±0.0506    0.1724±0.0180   
+GNN        0.5134±0.0493    0.4104±0.0633    0.7043±0.0518    0.5590±0.0440   
+NCN        0.4021±0.0133    0.2825±0.0089    0.6563±0.0358    0.4149±0.0056   
+QCNG       0.4802±0.0125    0.3466±0.0180    0.7658±0.0618    0.4711±0.0172   
+
+Cora:
+Method     All MRR          Tail MRR         Head MRR         Tail H@10       
+--------------------------------------------------------------------------
+CN         0.3255±0.0200    0.2525±0.0154    0.5788±0.0386    0.3116±0.0207   
+AA         0.3513±0.0145    0.2684±0.0132    0.6381±0.0097    0.3126±0.0204   
+GNN        0.5161±0.0174    0.4510±0.0227    0.6198±0.0337    0.6721±0.0259   
+NCN        0.4369±0.0116    0.3719±0.0136    0.6063±0.0244    0.5792±0.0089   
+QCNG       0.5262±0.0113    0.4517±0.0155    0.7270±0.0224    0.6601±0.0102   
+
+PubMed:
+Method     All MRR          Tail MRR         Head MRR         Tail H@10       
+--------------------------------------------------------------------------
+CN         0.2385±0.0014    0.0781±0.0019    0.4571±0.0081    0.0785±0.0028   
+AA         0.2523±0.0007    0.0813±0.0023    0.4859±0.0109    0.0785±0.0028   
+GNN        0.5737±0.0043    0.4404±0.0098    0.7189±0.0093    0.6633±0.0180   
+NCN        0.4966±0.0038    0.3357±0.0066    0.6787±0.0105    0.5964±0.0138   
+QCNG       0.5324±0.0071    0.3665±0.0106    0.7241±0.0072    0.6097±0.0166   

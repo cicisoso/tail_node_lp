@@ -1,0 +1,50 @@
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================
+Generator Comparison: Cora, seed=42
+============================================================
+
+--- QCNG-v1 (original, recon=0.1) ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.2564, Recon: 0.4231, Val MRR: 0.5474
+  Epoch 200, LP: 0.1540, Recon: 0.3863, Val MRR: 0.5634
+  Epoch 300, LP: 0.1351, Recon: 0.3913, Val MRR: 0.5650
+  Best val MRR: 0.5650
+  All=0.5385, Tail=0.4706, CN=0=0.3454
+
+--- QCNGv2-SubgraphTransformer ---
+QCNGv2 training (subgraph_transformer)...
+  Epoch 100, LP: 0.2808, Val MRR: 0.4877
+  Epoch 200, LP: 0.1913, Val MRR: 0.4820
+  Epoch 300, LP: 0.1450, Val MRR: 0.4749
+  Best val MRR: 0.4877
+  All=0.5049, Tail=0.4367, CN=0=0.2803
+
+--- QCNGv2-TwoHopMining ---
+QCNGv2 training (two_hop_mining)...
+  Epoch 100, LP: 0.3576, Val MRR: 0.5027
+  Epoch 200, LP: 0.2721, Val MRR: 0.5229
+  Epoch 300, LP: 0.2284, Val MRR: 0.5224
+  Best val MRR: 0.5229
+  All=0.5220, Tail=0.4550, CN=0=0.3151
+
+--- QCNGv2-Contrastive ---
+QCNGv2 training (contrastive)...
+  Epoch 100, LP: 0.0681, Val MRR: 0.9600
+  Epoch 200, LP: 0.0641, Val MRR: 0.9485
+  Epoch 300, LP: 0.0490, Val MRR: 0.9520
+  Best val MRR: 0.9600
+  All=0.9468, Tail=0.9697, CN=0=1.0000
+
+================================================================================
+GENERATOR COMPARISON: Cora (seed=42)
+================================================================================
+Generator              All MRR    Tail MRR   Head MRR   CN=0 MRR   CN>2 MRR  
+------------------------------------------------------------------------
+QCNG_v1                0.5385     0.4706     0.6812     0.3454     0.8879    
+SubgraphTransformer    0.5049     0.4367     0.6711     0.2803     0.9015    
+TwoHopMining           0.5220     0.4550     0.6881     0.3151     0.8788    
+Contrastive            0.9468     0.9697     0.8844     1.0000     0.8788    
+
+Saved to results_gen/Cora_seed42.json

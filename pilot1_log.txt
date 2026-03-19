@@ -1,0 +1,122 @@
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+=== Pilot 1: Censored-Tail Benchmark ===
+Dataset: ogbl-collab, Seed: 42
+Tail threshold: degree <= 5
+Head threshold: degree > 20
+Censor fraction: 0.8
+
+Loading dataset...
+Downloading http://snap.stanford.edu/ogb/data/linkproppred/collab.zip
+  0%|          | 0/117 [00:00<?, ?it/s]Downloaded 0.00 GB:   0%|          | 0/117 [00:01<?, ?it/s]Downloaded 0.00 GB:   1%|          | 1/117 [00:01<02:58,  1.54s/it]Downloaded 0.00 GB:   1%|          | 1/117 [00:01<02:58,  1.54s/it]Downloaded 0.00 GB:   2%|▏         | 2/117 [00:01<01:35,  1.20it/s]Downloaded 0.00 GB:   2%|▏         | 2/117 [00:02<01:35,  1.20it/s]Downloaded 0.00 GB:   3%|▎         | 3/117 [00:02<01:01,  1.86it/s]Downloaded 0.00 GB:   3%|▎         | 3/117 [00:02<01:01,  1.86it/s]Downloaded 0.00 GB:   3%|▎         | 3/117 [00:02<01:01,  1.86it/s]Downloaded 0.00 GB:   4%|▍         | 5/117 [00:02<00:33,  3.39it/s]Downloaded 0.01 GB:   4%|▍         | 5/117 [00:02<00:33,  3.39it/s]Downloaded 0.01 GB:   5%|▌         | 6/117 [00:02<00:27,  4.05it/s]Downloaded 0.01 GB:   5%|▌         | 6/117 [00:02<00:27,  4.05it/s]Downloaded 0.01 GB:   5%|▌         | 6/117 [00:02<00:27,  4.05it/s]Downloaded 0.01 GB:   7%|▋         | 8/117 [00:02<00:23,  4.68it/s]Downloaded 0.01 GB:   7%|▋         | 8/117 [00:02<00:23,  4.68it/s]Downloaded 0.01 GB:   7%|▋         | 8/117 [00:02<00:23,  4.68it/s]Downloaded 0.01 GB:   9%|▊         | 10/117 [00:02<00:16,  6.53it/s]Downloaded 0.01 GB:   9%|▊         | 10/117 [00:03<00:16,  6.53it/s]Downloaded 0.01 GB:   9%|▉         | 11/117 [00:03<00:18,  5.85it/s]Downloaded 0.01 GB:   9%|▉         | 11/117 [00:03<00:18,  5.85it/s]Downloaded 0.01 GB:   9%|▉         | 11/117 [00:03<00:18,  5.85it/s]Downloaded 0.01 GB:   9%|▉         | 11/117 [00:03<00:18,  5.85it/s]Downloaded 0.01 GB:  12%|█▏        | 14/117 [00:03<00:16,  6.41it/s]Downloaded 0.01 GB:  12%|█▏        | 14/117 [00:03<00:16,  6.41it/s]Downloaded 0.02 GB:  12%|█▏        | 14/117 [00:03<00:16,  6.41it/s]Downloaded 0.02 GB:  12%|█▏        | 14/117 [00:03<00:16,  6.41it/s]Downloaded 0.02 GB:  15%|█▍        | 17/117 [00:03<00:10,  9.30it/s]Downloaded 0.02 GB:  15%|█▍        | 17/117 [00:03<00:10,  9.30it/s]Downloaded 0.02 GB:  15%|█▍        | 17/117 [00:03<00:10,  9.30it/s]Downloaded 0.02 GB:  16%|█▌        | 19/117 [00:03<00:09, 10.74it/s]Downloaded 0.02 GB:  16%|█▌        | 19/117 [00:03<00:09, 10.74it/s]Downloaded 0.02 GB:  16%|█▌        | 19/117 [00:04<00:09, 10.74it/s]Downloaded 0.02 GB:  18%|█▊        | 21/117 [00:04<00:10,  8.96it/s]Downloaded 0.02 GB:  18%|█▊        | 21/117 [00:04<00:10,  8.96it/s]Downloaded 0.02 GB:  18%|█▊        | 21/117 [00:04<00:10,  8.96it/s]Downloaded 0.02 GB:  18%|█▊        | 21/117 [00:04<00:10,  8.96it/s]Downloaded 0.02 GB:  21%|██        | 24/117 [00:04<00:07, 12.09it/s]Downloaded 0.02 GB:  21%|██        | 24/117 [00:04<00:07, 12.09it/s]Downloaded 0.03 GB:  21%|██        | 24/117 [00:04<00:07, 12.09it/s]Downloaded 0.03 GB:  22%|██▏       | 26/117 [00:04<00:11,  7.98it/s]Downloaded 0.03 GB:  22%|██▏       | 26/117 [00:04<00:11,  7.98it/s]Downloaded 0.03 GB:  22%|██▏       | 26/117 [00:04<00:11,  7.98it/s]Downloaded 0.03 GB:  22%|██▏       | 26/117 [00:04<00:11,  7.98it/s]Downloaded 0.03 GB:  25%|██▍       | 29/117 [00:04<00:08, 10.62it/s]Downloaded 0.03 GB:  25%|██▍       | 29/117 [00:04<00:08, 10.62it/s]Downloaded 0.03 GB:  25%|██▍       | 29/117 [00:04<00:08, 10.62it/s]Downloaded 0.03 GB:  26%|██▋       | 31/117 [00:04<00:08, 10.47it/s]Downloaded 0.03 GB:  26%|██▋       | 31/117 [00:05<00:08, 10.47it/s]Downloaded 0.03 GB:  26%|██▋       | 31/117 [00:05<00:08, 10.47it/s]Downloaded 0.03 GB:  28%|██▊       | 33/117 [00:05<00:08, 10.41it/s]Downloaded 0.03 GB:  28%|██▊       | 33/117 [00:05<00:08, 10.41it/s]Downloaded 0.03 GB:  28%|██▊       | 33/117 [00:05<00:08, 10.41it/s]Downloaded 0.03 GB:  30%|██▉       | 35/117 [00:05<00:07, 10.41it/s]Downloaded 0.04 GB:  30%|██▉       | 35/117 [00:05<00:07, 10.41it/s]Downloaded 0.04 GB:  30%|██▉       | 35/117 [00:05<00:07, 10.41it/s]Downloaded 0.04 GB:  32%|███▏      | 37/117 [00:05<00:08,  9.59it/s]Downloaded 0.04 GB:  32%|███▏      | 37/117 [00:05<00:08,  9.59it/s]Downloaded 0.04 GB:  32%|███▏      | 37/117 [00:05<00:08,  9.59it/s]Downloaded 0.04 GB:  33%|███▎      | 39/117 [00:05<00:08,  9.02it/s]Downloaded 0.04 GB:  33%|███▎      | 39/117 [00:05<00:08,  9.02it/s]Downloaded 0.04 GB:  33%|███▎      | 39/117 [00:06<00:08,  9.02it/s]Downloaded 0.04 GB:  35%|███▌      | 41/117 [00:06<00:08,  8.86it/s]Downloaded 0.04 GB:  35%|███▌      | 41/117 [00:06<00:08,  8.86it/s]Downloaded 0.04 GB:  36%|███▌      | 42/117 [00:06<00:08,  8.81it/s]Downloaded 0.04 GB:  36%|███▌      | 42/117 [00:06<00:08,  8.81it/s]Downloaded 0.04 GB:  37%|███▋      | 43/117 [00:06<00:08,  8.65it/s]Downloaded 0.04 GB:  37%|███▋      | 43/117 [00:06<00:08,  8.65it/s]Downloaded 0.04 GB:  38%|███▊      | 44/117 [00:06<00:08,  8.70it/s]Downloaded 0.04 GB:  38%|███▊      | 44/117 [00:06<00:08,  8.70it/s]Downloaded 0.04 GB:  38%|███▊      | 45/117 [00:06<00:08,  8.48it/s]Downloaded 0.04 GB:  38%|███▊      | 45/117 [00:06<00:08,  8.48it/s]Downloaded 0.04 GB:  39%|███▉      | 46/117 [00:06<00:08,  8.59it/s]Downloaded 0.05 GB:  39%|███▉      | 46/117 [00:06<00:08,  8.59it/s]Downloaded 0.05 GB:  40%|████      | 47/117 [00:06<00:07,  8.76it/s]Downloaded 0.05 GB:  40%|████      | 47/117 [00:06<00:07,  8.76it/s]Downloaded 0.05 GB:  41%|████      | 48/117 [00:06<00:07,  8.93it/s]Downloaded 0.05 GB:  41%|████      | 48/117 [00:07<00:07,  8.93it/s]Downloaded 0.05 GB:  42%|████▏     | 49/117 [00:07<00:07,  9.05it/s]Downloaded 0.05 GB:  42%|████▏     | 49/117 [00:07<00:07,  9.05it/s]Downloaded 0.05 GB:  43%|████▎     | 50/117 [00:07<00:07,  9.17it/s]Downloaded 0.05 GB:  43%|████▎     | 50/117 [00:07<00:07,  9.17it/s]Downloaded 0.05 GB:  44%|████▎     | 51/117 [00:07<00:07,  9.24it/s]Downloaded 0.05 GB:  44%|████▎     | 51/117 [00:07<00:07,  9.24it/s]Downloaded 0.05 GB:  44%|████▎     | 51/117 [00:07<00:07,  9.24it/s]Downloaded 0.05 GB:  45%|████▌     | 53/117 [00:07<00:06,  9.21it/s]Downloaded 0.05 GB:  45%|████▌     | 53/117 [00:07<00:06,  9.21it/s]Downloaded 0.05 GB:  46%|████▌     | 54/117 [00:07<00:07,  8.44it/s]Downloaded 0.05 GB:  46%|████▌     | 54/117 [00:07<00:07,  8.44it/s]Downloaded 0.05 GB:  47%|████▋     | 55/117 [00:07<00:08,  7.35it/s]Downloaded 0.05 GB:  47%|████▋     | 55/117 [00:07<00:08,  7.35it/s]Downloaded 0.05 GB:  48%|████▊     | 56/117 [00:07<00:08,  6.82it/s]Downloaded 0.06 GB:  48%|████▊     | 56/117 [00:08<00:08,  6.82it/s]Downloaded 0.06 GB:  49%|████▊     | 57/117 [00:08<00:09,  6.50it/s]Downloaded 0.06 GB:  49%|████▊     | 57/117 [00:08<00:09,  6.50it/s]Downloaded 0.06 GB:  50%|████▉     | 58/117 [00:08<00:09,  6.41it/s]Downloaded 0.06 GB:  50%|████▉     | 58/117 [00:08<00:09,  6.41it/s]Downloaded 0.06 GB:  50%|█████     | 59/117 [00:08<00:09,  6.32it/s]Downloaded 0.06 GB:  50%|█████     | 59/117 [00:08<00:09,  6.32it/s]Downloaded 0.06 GB:  51%|█████▏    | 60/117 [00:08<00:08,  6.38it/s]Downloaded 0.06 GB:  51%|█████▏    | 60/117 [00:08<00:08,  6.38it/s]Downloaded 0.06 GB:  52%|█████▏    | 61/117 [00:08<00:08,  6.43it/s]Downloaded 0.06 GB:  52%|█████▏    | 61/117 [00:08<00:08,  6.43it/s]Downloaded 0.06 GB:  53%|█████▎    | 62/117 [00:08<00:08,  6.60it/s]Downloaded 0.06 GB:  53%|█████▎    | 62/117 [00:09<00:08,  6.60it/s]Downloaded 0.06 GB:  54%|█████▍    | 63/117 [00:09<00:07,  6.78it/s]Downloaded 0.06 GB:  54%|█████▍    | 63/117 [00:09<00:07,  6.78it/s]Downloaded 0.06 GB:  55%|█████▍    | 64/117 [00:09<00:07,  6.92it/s]Downloaded 0.06 GB:  55%|█████▍    | 64/117 [00:09<00:07,  6.92it/s]Downloaded 0.06 GB:  56%|█████▌    | 65/117 [00:09<00:07,  7.09it/s]Downloaded 0.06 GB:  56%|█████▌    | 65/117 [00:09<00:07,  7.09it/s]Downloaded 0.06 GB:  56%|█████▋    | 66/117 [00:09<00:06,  7.29it/s]Downloaded 0.07 GB:  56%|█████▋    | 66/117 [00:09<00:06,  7.29it/s]Downloaded 0.07 GB:  57%|█████▋    | 67/117 [00:09<00:06,  7.42it/s]Downloaded 0.07 GB:  57%|█████▋    | 67/117 [00:09<00:06,  7.42it/s]Downloaded 0.07 GB:  58%|█████▊    | 68/117 [00:09<00:06,  7.55it/s]Downloaded 0.07 GB:  58%|█████▊    | 68/117 [00:09<00:06,  7.55it/s]Downloaded 0.07 GB:  59%|█████▉    | 69/117 [00:09<00:06,  7.73it/s]Downloaded 0.07 GB:  59%|█████▉    | 69/117 [00:09<00:06,  7.73it/s]Downloaded 0.07 GB:  60%|█████▉    | 70/117 [00:09<00:05,  7.87it/s]Downloaded 0.07 GB:  60%|█████▉    | 70/117 [00:10<00:05,  7.87it/s]Downloaded 0.07 GB:  61%|██████    | 71/117 [00:10<00:05,  8.06it/s]Downloaded 0.07 GB:  61%|██████    | 71/117 [00:10<00:05,  8.06it/s]Downloaded 0.07 GB:  62%|██████▏   | 72/117 [00:10<00:05,  8.22it/s]Downloaded 0.07 GB:  62%|██████▏   | 72/117 [00:10<00:05,  8.22it/s]Downloaded 0.07 GB:  62%|██████▏   | 73/117 [00:10<00:05,  8.29it/s]Downloaded 0.07 GB:  62%|██████▏   | 73/117 [00:10<00:05,  8.29it/s]Downloaded 0.07 GB:  63%|██████▎   | 74/117 [00:10<00:05,  8.47it/s]Downloaded 0.07 GB:  63%|██████▎   | 74/117 [00:10<00:05,  8.47it/s]Downloaded 0.07 GB:  64%|██████▍   | 75/117 [00:10<00:04,  8.53it/s]Downloaded 0.07 GB:  64%|██████▍   | 75/117 [00:10<00:04,  8.53it/s]Downloaded 0.07 GB:  65%|██████▍   | 76/117 [00:10<00:04,  8.68it/s]Downloaded 0.08 GB:  65%|██████▍   | 76/117 [00:10<00:04,  8.68it/s]Downloaded 0.08 GB:  66%|██████▌   | 77/117 [00:10<00:04,  8.85it/s]Downloaded 0.08 GB:  66%|██████▌   | 77/117 [00:10<00:04,  8.85it/s]Downloaded 0.08 GB:  67%|██████▋   | 78/117 [00:10<00:04,  8.98it/s]Downloaded 0.08 GB:  67%|██████▋   | 78/117 [00:10<00:04,  8.98it/s]Downloaded 0.08 GB:  68%|██████▊   | 79/117 [00:10<00:04,  8.96it/s]Downloaded 0.08 GB:  68%|██████▊   | 79/117 [00:11<00:04,  8.96it/s]Downloaded 0.08 GB:  68%|██████▊   | 80/117 [00:11<00:04,  8.87it/s]Downloaded 0.08 GB:  68%|██████▊   | 80/117 [00:11<00:04,  8.87it/s]Downloaded 0.08 GB:  69%|██████▉   | 81/117 [00:11<00:04,  8.27it/s]Downloaded 0.08 GB:  69%|██████▉   | 81/117 [00:11<00:04,  8.27it/s]Downloaded 0.08 GB:  70%|███████   | 82/117 [00:11<00:04,  7.95it/s]Downloaded 0.08 GB:  70%|███████   | 82/117 [00:11<00:04,  7.95it/s]Downloaded 0.08 GB:  71%|███████   | 83/117 [00:11<00:04,  7.86it/s]Downloaded 0.08 GB:  71%|███████   | 83/117 [00:11<00:04,  7.86it/s]Downloaded 0.08 GB:  72%|███████▏  | 84/117 [00:11<00:04,  7.75it/s]Downloaded 0.08 GB:  72%|███████▏  | 84/117 [00:11<00:04,  7.75it/s]Downloaded 0.08 GB:  73%|███████▎  | 85/117 [00:11<00:04,  7.57it/s]Downloaded 0.08 GB:  73%|███████▎  | 85/117 [00:11<00:04,  7.57it/s]Downloaded 0.08 GB:  74%|███████▎  | 86/117 [00:11<00:04,  7.69it/s]Downloaded 0.08 GB:  74%|███████▎  | 86/117 [00:12<00:04,  7.69it/s]Downloaded 0.08 GB:  74%|███████▍  | 87/117 [00:12<00:03,  7.88it/s]Downloaded 0.09 GB:  74%|███████▍  | 87/117 [00:12<00:03,  7.88it/s]Downloaded 0.09 GB:  75%|███████▌  | 88/117 [00:12<00:03,  8.06it/s]Downloaded 0.09 GB:  75%|███████▌  | 88/117 [00:12<00:03,  8.06it/s]Downloaded 0.09 GB:  76%|███████▌  | 89/117 [00:12<00:03,  8.25it/s]Downloaded 0.09 GB:  76%|███████▌  | 89/117 [00:12<00:03,  8.25it/s]Downloaded 0.09 GB:  77%|███████▋  | 90/117 [00:12<00:03,  8.42it/s]Downloaded 0.09 GB:  77%|███████▋  | 90/117 [00:12<00:03,  8.42it/s]Downloaded 0.09 GB:  78%|███████▊  | 91/117 [00:12<00:03,  8.50it/s]Downloaded 0.09 GB:  78%|███████▊  | 91/117 [00:12<00:03,  8.50it/s]Downloaded 0.09 GB:  79%|███████▊  | 92/117 [00:12<00:03,  7.96it/s]Downloaded 0.09 GB:  79%|███████▊  | 92/117 [00:12<00:03,  7.96it/s]Downloaded 0.09 GB:  79%|███████▉  | 93/117 [00:12<00:03,  7.40it/s]Downloaded 0.09 GB:  79%|███████▉  | 93/117 [00:12<00:03,  7.40it/s]Downloaded 0.09 GB:  80%|████████  | 94/117 [00:12<00:03,  7.06it/s]Downloaded 0.09 GB:  80%|████████  | 94/117 [00:13<00:03,  7.06it/s]Downloaded 0.09 GB:  81%|████████  | 95/117 [00:13<00:03,  6.19it/s]Downloaded 0.09 GB:  81%|████████  | 95/117 [00:13<00:03,  6.19it/s]Downloaded 0.09 GB:  82%|████████▏ | 96/117 [00:13<00:03,  5.84it/s]Downloaded 0.09 GB:  82%|████████▏ | 96/117 [00:13<00:03,  5.84it/s]Downloaded 0.09 GB:  83%|████████▎ | 97/117 [00:13<00:03,  5.71it/s]Downloaded 0.10 GB:  83%|████████▎ | 97/117 [00:13<00:03,  5.71it/s]Downloaded 0.10 GB:  84%|████████▍ | 98/117 [00:13<00:03,  5.73it/s]Downloaded 0.10 GB:  84%|████████▍ | 98/117 [00:13<00:03,  5.73it/s]Downloaded 0.10 GB:  85%|████████▍ | 99/117 [00:13<00:03,  5.82it/s]Downloaded 0.10 GB:  85%|████████▍ | 99/117 [00:14<00:03,  5.82it/s]Downloaded 0.10 GB:  85%|████████▌ | 100/117 [00:14<00:02,  5.93it/s]Downloaded 0.10 GB:  85%|████████▌ | 100/117 [00:14<00:02,  5.93it/s]Downloaded 0.10 GB:  86%|████████▋ | 101/117 [00:14<00:02,  6.08it/s]Downloaded 0.10 GB:  86%|████████▋ | 101/117 [00:14<00:02,  6.08it/s]Downloaded 0.10 GB:  87%|████████▋ | 102/117 [00:14<00:02,  6.25it/s]Downloaded 0.10 GB:  87%|████████▋ | 102/117 [00:14<00:02,  6.25it/s]Downloaded 0.10 GB:  88%|████████▊ | 103/117 [00:14<00:02,  6.42it/s]Downloaded 0.10 GB:  88%|████████▊ | 103/117 [00:14<00:02,  6.42it/s]Downloaded 0.10 GB:  89%|████████▉ | 104/117 [00:14<00:01,  6.65it/s]Downloaded 0.10 GB:  89%|████████▉ | 104/117 [00:14<00:01,  6.65it/s]Downloaded 0.10 GB:  90%|████████▉ | 105/117 [00:14<00:01,  6.76it/s]Downloaded 0.10 GB:  90%|████████▉ | 105/117 [00:14<00:01,  6.76it/s]Downloaded 0.10 GB:  91%|█████████ | 106/117 [00:14<00:01,  6.88it/s]Downloaded 0.10 GB:  91%|█████████ | 106/117 [00:15<00:01,  6.88it/s]Downloaded 0.10 GB:  91%|█████████▏| 107/117 [00:15<00:01,  7.13it/s]Downloaded 0.11 GB:  91%|█████████▏| 107/117 [00:15<00:01,  7.13it/s]Downloaded 0.11 GB:  92%|█████████▏| 108/117 [00:15<00:01,  7.30it/s]Downloaded 0.11 GB:  92%|█████████▏| 108/117 [00:15<00:01,  7.30it/s]Downloaded 0.11 GB:  93%|█████████▎| 109/117 [00:15<00:01,  7.43it/s]Downloaded 0.11 GB:  93%|█████████▎| 109/117 [00:15<00:01,  7.43it/s]Downloaded 0.11 GB:  94%|█████████▍| 110/117 [00:15<00:00,  7.67it/s]Downloaded 0.11 GB:  94%|█████████▍| 110/117 [00:15<00:00,  7.67it/s]Downloaded 0.11 GB:  95%|█████████▍| 111/117 [00:15<00:00,  7.89it/s]Downloaded 0.11 GB:  95%|█████████▍| 111/117 [00:15<00:00,  7.89it/s]Downloaded 0.11 GB:  96%|█████████▌| 112/117 [00:15<00:00,  8.04it/s]Downloaded 0.11 GB:  96%|█████████▌| 112/117 [00:15<00:00,  8.04it/s]Downloaded 0.11 GB:  97%|█████████▋| 113/117 [00:15<00:00,  8.19it/s]Downloaded 0.11 GB:  97%|█████████▋| 113/117 [00:15<00:00,  8.19it/s]Downloaded 0.11 GB:  97%|█████████▋| 114/117 [00:15<00:00,  8.07it/s]Downloaded 0.11 GB:  97%|█████████▋| 114/117 [00:16<00:00,  8.07it/s]Downloaded 0.11 GB:  98%|█████████▊| 115/117 [00:16<00:00,  7.58it/s]Downloaded 0.11 GB:  98%|█████████▊| 115/117 [00:16<00:00,  7.58it/s]Downloaded 0.11 GB:  99%|█████████▉| 116/117 [00:16<00:00,  7.31it/s]Downloaded 0.11 GB:  99%|█████████▉| 116/117 [00:16<00:00,  7.31it/s]Downloaded 0.11 GB: 100%|██████████| 117/117 [00:16<00:00,  7.24it/s]
+Processing...
+Extracting /home/soso/test2/data/collab.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 52.19it/s]
+Converting graphs into PyG objects...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 6797.90it/s]
+Done!
+/root/miniconda3/envs/research/lib/python3.10/site-packages/ogb/linkproppred/dataset_pyg.py:65: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.data, self.slices = torch.load(self.processed_paths[0])
+/root/miniconda3/envs/research/lib/python3.10/site-packages/ogb/linkproppred/dataset_pyg.py:77: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  train = replace_numpy_with_torchtensor(torch.load(osp.join(path, 'train.pt')))
+/root/miniconda3/envs/research/lib/python3.10/site-packages/ogb/linkproppred/dataset_pyg.py:78: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  valid = replace_numpy_with_torchtensor(torch.load(osp.join(path, 'valid.pt')))
+/root/miniconda3/envs/research/lib/python3.10/site-packages/ogb/linkproppred/dataset_pyg.py:79: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  test = replace_numpy_with_torchtensor(torch.load(osp.join(path, 'test.pt')))
+Saving...
+Nodes: 235868, Train edges: 1179052
+Degree stats: min=1, max=671, mean=10.0, median=5
+Tail nodes (deg<=5): 134304 (56.9%)
+Head nodes (deg>20): 24551 (10.4%)
+
+Censoring head nodes (hiding 80% of their edges)...
+Head nodes original avg degree: 47.9
+Head nodes censored avg degree: 5.0
+Tail nodes avg degree: 2.9
+
+Test edges: 46329 positive, 100000 negative
+
+--- Heuristic Methods ---
+
+Computing CN/AA on original graph...
+  CN_original:
+    all: AUC=-1, Hits@50=-1, count=2000
+    natural_tail: AUC=-1, Hits@50=-1, count=672
+    natural_head: AUC=-1, Hits@50=-1, count=530
+    censored_head: AUC=-1, Hits@50=-1, count=1507
+  AA_original:
+    all: AUC=-1, Hits@50=-1, count=2000
+    natural_tail: AUC=-1, Hits@50=-1, count=672
+    natural_head: AUC=-1, Hits@50=-1, count=530
+    censored_head: AUC=-1, Hits@50=-1, count=1507
+
+Computing CN/AA on censored graph...
+  CN_censored:
+    all: AUC=-1, Hits@50=-1, count=2000
+    natural_tail: AUC=-1, Hits@50=-1, count=1605
+    natural_head: AUC=-1, Hits@50=-1, count=0
+    censored_head: AUC=-1, Hits@50=-1, count=1507
+  AA_censored:
+    all: AUC=-1, Hits@50=-1, count=2000
+    natural_tail: AUC=-1, Hits@50=-1, count=1605
+    natural_head: AUC=-1, Hits@50=-1, count=0
+    censored_head: AUC=-1, Hits@50=-1, count=1507
+
+--- GCN Link Predictor ---
+
+Training GCN on original graph...
+  Epoch 20/100, Loss: 1.1769
+  Epoch 40/100, Loss: 1.0744
+  Epoch 60/100, Loss: 0.9912
+  Epoch 80/100, Loss: 0.9648
+  Epoch 100/100, Loss: 0.9389
+  GCN_original:
+    all: AUC=-1, Hits@50=-1, count=2000
+    natural_tail: AUC=-1, Hits@50=-1, count=672
+    natural_head: AUC=-1, Hits@50=-1, count=530
+    censored_head: AUC=-1, Hits@50=-1, count=1507
+
+Training GCN on censored graph...
+  Epoch 20/100, Loss: 1.1825
+  Epoch 40/100, Loss: 1.0492
+  Epoch 60/100, Loss: 0.9909
+  Epoch 80/100, Loss: 0.9628
+  Epoch 100/100, Loss: 0.9476
+  GCN_censored:
+    all: AUC=-1, Hits@50=-1, count=2000
+    natural_tail: AUC=-1, Hits@50=-1, count=1605
+    natural_head: AUC=-1, Hits@50=-1, count=0
+    censored_head: AUC=-1, Hits@50=-1, count=1507
+
+======================================================================
+SUMMARY: Head-Tail Gap Analysis
+======================================================================
+
+CN:
+  natural_tail: Original AUC=-1, Censored AUC=-1
+  natural_head: Original AUC=-1, Censored AUC=-1
+  censored_head: Original AUC=-1, Censored AUC=-1
+
+AA:
+  natural_tail: Original AUC=-1, Censored AUC=-1
+  natural_head: Original AUC=-1, Censored AUC=-1
+  censored_head: Original AUC=-1, Censored AUC=-1
+
+GCN:
+  natural_tail: Original AUC=-1, Censored AUC=-1
+  natural_head: Original AUC=-1, Censored AUC=-1
+  censored_head: Original AUC=-1, Censored AUC=-1
+
+======================================================================
+KEY DIAGNOSTIC: Natural Tail vs Censored Head
+If censored head ≈ natural tail → tail failure is structural (sparse evidence)
+If censored head >> natural tail → tail failure has semantic/popularity component
+======================================================================
+  CN: NatTail=-1, CensHead=-1, NatHead=-1
+  AA: NatTail=-1, CensHead=-1, NatHead=-1
+  GCN: NatTail=-1, CensHead=-1, NatHead=-1
+
+Results saved to pilot1_results.json

@@ -1,0 +1,240 @@
+/root/miniconda3/envs/research/lib/python3.10/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+
+============================================================
+Ablation Study: Cora
+============================================================
+
+--- Ablation: QCNG_full ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.2543, Recon: 0.4215, Val MRR: 0.5395
+  Epoch 200, LP: 0.1573, Recon: 0.3870, Val MRR: 0.5710
+  Epoch 300, LP: 0.1383, Recon: 0.3913, Val MRR: 0.5698
+  Best val MRR: 0.5710
+  Degree groups:
+    all: MRR=0.5403
+    tail: MRR=0.4727
+    mid: MRR=0.6725
+    head: MRR=0.7115
+  CN-count groups:
+    cn=0: MRR=0.3415
+    cn=1-2: MRR=0.8366
+    cn>2: MRR=0.8955
+
+--- Ablation: no_generator ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.3271, Recon: 0.0000, Val MRR: 0.5326
+  Epoch 200, LP: 0.1959, Recon: 0.0000, Val MRR: 0.5427
+  Epoch 300, LP: 0.2208, Recon: 0.0000, Val MRR: 0.5522
+  Best val MRR: 0.5522
+  Degree groups:
+    all: MRR=0.4966
+    tail: MRR=0.4276
+    mid: MRR=0.6395
+    head: MRR=0.6479
+  CN-count groups:
+    cn=0: MRR=0.2948
+    cn=1-2: MRR=0.7958
+    cn>2: MRR=0.8712
+
+--- Ablation: no_recon ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.2442, Recon: 0.0000, Val MRR: 0.5227
+  Epoch 200, LP: 0.2226, Recon: 0.0000, Val MRR: 0.5354
+  Epoch 300, LP: 0.1555, Recon: 0.0000, Val MRR: 0.5354
+  Best val MRR: 0.5354
+  Degree groups:
+    all: MRR=0.5611
+    tail: MRR=0.5032
+    mid: MRR=0.6651
+    head: MRR=0.7352
+  CN-count groups:
+    cn=0: MRR=0.3699
+    cn=1-2: MRR=0.8466
+    cn>2: MRR=0.8977
+
+--- Ablation: fixed_tokens ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.2731, Recon: 0.5337, Val MRR: 0.5486
+  Epoch 200, LP: 0.1922, Recon: 0.4967, Val MRR: 0.5446
+  Epoch 300, LP: 0.1610, Recon: 0.4878, Val MRR: 0.5444
+  Best val MRR: 0.5486
+  Degree groups:
+    all: MRR=0.5304
+    tail: MRR=0.4658
+    mid: MRR=0.6489
+    head: MRR=0.7168
+  CN-count groups:
+    cn=0: MRR=0.332
+    cn=1-2: MRR=0.8178
+    cn>2: MRR=0.9545
+
+--- Ablation: k=1 ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.2540, Recon: 0.4331, Val MRR: 0.5348
+  Epoch 200, LP: 0.1771, Recon: 0.3925, Val MRR: 0.5486
+  Epoch 300, LP: 0.1380, Recon: 0.4042, Val MRR: 0.5451
+  Best val MRR: 0.5486
+  Degree groups:
+    all: MRR=0.5183
+    tail: MRR=0.4545
+    mid: MRR=0.6505
+    head: MRR=0.6568
+  CN-count groups:
+    cn=0: MRR=0.3209
+    cn=1-2: MRR=0.8132
+    cn>2: MRR=0.8636
+
+--- Ablation: k=5 ---
+  Training pairs with CNs: 1734/4224
+Joint end-to-end training...
+  Epoch 100, LP: 0.2578, Recon: 0.4182, Val MRR: 0.5207
+  Epoch 200, LP: 0.1826, Recon: 0.3823, Val MRR: 0.5287
+  Epoch 300, LP: 0.1590, Recon: 0.3885, Val MRR: 0.5285
+  Best val MRR: 0.5287
+  Degree groups:
+    all: MRR=0.5371
+    tail: MRR=0.4635
+    mid: MRR=0.6864
+    head: MRR=0.7072
+  CN-count groups:
+    cn=0: MRR=0.3455
+    cn=1-2: MRR=0.8183
+    cn>2: MRR=0.9167
+
+============================================================
+ABLATION SUMMARY: Cora
+============================================================
+Variant            All MRR    Tail MRR   Head MRR   CN=0 MRR   CN>2 MRR  
+--------------------------------------------------------------------
+QCNG_full          0.5403     0.4727     0.7115     0.3415     0.8955    
+no_generator       0.4966     0.4276     0.6479     0.2948     0.8712    
+no_recon           0.5611     0.5032     0.7352     0.3699     0.8977    
+fixed_tokens       0.5304     0.4658     0.7168     0.3320     0.9545    
+k=1                0.5183     0.4545     0.6568     0.3209     0.8636    
+k=5                0.5371     0.4635     0.7072     0.3455     0.9167    
+Saved to results_v2/ablation_Cora.json
+
+============================================================
+Ablation Study: CiteSeer
+============================================================
+
+--- Ablation: QCNG_full ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.1653, Recon: 0.3960, Val MRR: 0.4578
+  Epoch 200, LP: 0.1181, Recon: 0.3760, Val MRR: 0.4700
+  Epoch 300, LP: 0.1014, Recon: 0.3586, Val MRR: 0.4736
+  Best val MRR: 0.4736
+  Degree groups:
+    all: MRR=0.5248
+    tail: MRR=0.412
+    mid: MRR=0.8628
+    head: MRR=0.6999
+  CN-count groups:
+    cn=0: MRR=0.3484
+    cn=1-2: MRR=0.9112
+    cn>2: MRR=0.9298
+
+--- Ablation: no_generator ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.2305, Recon: 0.0000, Val MRR: 0.4795
+  Epoch 200, LP: 0.1781, Recon: 0.0000, Val MRR: 0.4779
+  Epoch 300, LP: 0.1444, Recon: 0.0000, Val MRR: 0.4785
+  Best val MRR: 0.4795
+  Degree groups:
+    all: MRR=0.524
+    tail: MRR=0.415
+    mid: MRR=0.8504
+    head: MRR=0.6934
+  CN-count groups:
+    cn=0: MRR=0.3423
+    cn=1-2: MRR=0.9285
+    cn>2: MRR=0.8991
+
+--- Ablation: no_recon ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.2024, Recon: 0.0000, Val MRR: 0.4759
+  Epoch 200, LP: 0.1429, Recon: 0.0000, Val MRR: 0.4914
+  Epoch 300, LP: 0.1266, Recon: 0.0000, Val MRR: 0.4893
+  Best val MRR: 0.4914
+  Degree groups:
+    all: MRR=0.516
+    tail: MRR=0.3986
+    mid: MRR=0.8762
+    head: MRR=0.6881
+  CN-count groups:
+    cn=0: MRR=0.3372
+    cn=1-2: MRR=0.9054
+    cn>2: MRR=0.9386
+
+--- Ablation: fixed_tokens ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.1761, Recon: 0.4798, Val MRR: 0.4523
+  Epoch 200, LP: 0.1192, Recon: 0.4463, Val MRR: 0.4622
+  Epoch 300, LP: 0.1093, Recon: 0.4391, Val MRR: 0.4511
+  Best val MRR: 0.4622
+  Degree groups:
+    all: MRR=0.4981
+    tail: MRR=0.3882
+    mid: MRR=0.83
+    head: MRR=0.6658
+  CN-count groups:
+    cn=0: MRR=0.3093
+    cn=1-2: MRR=0.9145
+    cn>2: MRR=0.9123
+
+--- Ablation: k=1 ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.1702, Recon: 0.3871, Val MRR: 0.4846
+  Epoch 200, LP: 0.1225, Recon: 0.3688, Val MRR: 0.4854
+  Epoch 300, LP: 0.1115, Recon: 0.3608, Val MRR: 0.4882
+  Best val MRR: 0.4882
+  Degree groups:
+    all: MRR=0.5079
+    tail: MRR=0.3973
+    mid: MRR=0.8334
+    head: MRR=0.6861
+  CN-count groups:
+    cn=0: MRR=0.3311
+    cn=1-2: MRR=0.8919
+    cn>2: MRR=0.9342
+
+--- Ablation: k=5 ---
+  Training pairs with CNs: 1149/3642
+Joint end-to-end training...
+  Epoch 100, LP: 0.1753, Recon: 0.3941, Val MRR: 0.4726
+  Epoch 200, LP: 0.1286, Recon: 0.3846, Val MRR: 0.4681
+  Epoch 300, LP: 0.1304, Recon: 0.3820, Val MRR: 0.4799
+  Best val MRR: 0.4799
+  Degree groups:
+    all: MRR=0.5174
+    tail: MRR=0.4089
+    mid: MRR=0.8397
+    head: MRR=0.6889
+  CN-count groups:
+    cn=0: MRR=0.3428
+    cn=1-2: MRR=0.902
+    cn>2: MRR=0.9035
+
+============================================================
+ABLATION SUMMARY: CiteSeer
+============================================================
+Variant            All MRR    Tail MRR   Head MRR   CN=0 MRR   CN>2 MRR  
+--------------------------------------------------------------------
+QCNG_full          0.5248     0.4120     0.6999     0.3484     0.9298    
+no_generator       0.5240     0.4150     0.6934     0.3423     0.8991    
+no_recon           0.5160     0.3986     0.6881     0.3372     0.9386    
+fixed_tokens       0.4981     0.3882     0.6658     0.3093     0.9123    
+k=1                0.5079     0.3973     0.6861     0.3311     0.9342    
+k=5                0.5174     0.4089     0.6889     0.3428     0.9035    
+Saved to results_v2/ablation_CiteSeer.json
